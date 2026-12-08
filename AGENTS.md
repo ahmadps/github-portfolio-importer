@@ -31,3 +31,4 @@ use the editor.
 
 ## Project rules
 - Portfolio imported from github.com/ahmadps/portfolio (Next.js); keep its look (raw Tailwind colors, dark-mode toggle) rather than design tokens, to stay faithful to the original.
+- Portfolio enhancements (bento services, tech marquee, motion scroll animations, WhatsApp button) use raw Tailwind colors like the rest of the page; animations respect reduced motion.
