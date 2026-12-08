@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Portfolio imported from github.com/ahmadps/portfolio (Next.js); keep its look (raw Tailwind colors, dark-mode toggle) rather than design tokens, to stay faithful to the original.

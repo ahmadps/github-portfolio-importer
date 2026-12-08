@@ -154,3 +154,13 @@
     color: var(--color-foreground);
   }
 }
+
+@font-face {
+  font-family: "Burtons";
+  src: url("/Burtons.otf") format("opentype");
+  font-display: swap;
+}
+
+@theme inline {
+  --font-burtons: "Burtons", sans-serif;
+}
