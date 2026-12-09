@@ -71,32 +71,28 @@ function Index() {
         <section className="relative min-h-screen px-6 md:px-20 lg:px-40">
           <div aria-hidden="true" className="mesh-bg pointer-events-none absolute inset-0 opacity-60 dark:opacity-100" />
           <div className="relative">
-            <nav className="py-8 mb-12 flex flex-wrap items-center gap-4 justify-between">
-              <div className="flex flex-wrap items-center gap-4">
-                <h1 className="text-xl font-burtons">developed-by-ahmad</h1>
-                <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300 backdrop-blur">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:hidden" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                  </span>
-                  Available for new projects
-                </span>
-              </div>
-              <ul className="flex items-center">
-                <li><span className="pr-3 text-sm font-medium">Dark mode</span></li>
-                <li>
+            <nav className="py-6 mb-12">
+              <div className="flex items-center justify-between gap-4">
+                <h1 className="min-w-0 truncate text-lg sm:text-xl font-burtons">developed-by-ahmad</h1>
+                <div className="flex shrink-0 items-center gap-3 sm:gap-6">
                   <button type="button" aria-label="Toggle dark mode" onClick={() => setDarkMode(!darkMode)}
-                    className="transition hover:-translate-y-1 hover:scale-110 duration-300 cursor-pointer text-2xl">
-                    <BsFillMoonStarsFill />
+                    className="flex items-center gap-2 transition hover:-translate-y-1 duration-300 cursor-pointer">
+                    <span className="hidden sm:inline text-sm font-medium">Dark mode</span>
+                    <BsFillMoonStarsFill className="text-2xl" />
                   </button>
-                </li>
-                <li className="transition hover:-translate-y-1 hover:scale-110 duration-300">
-                  <a className="bg-linear-to-r from-cyan-500 to-teal-500 text-white px-4 py-2 rounded-md ml-8"
+                  <a className="bg-linear-to-r from-cyan-500 to-teal-500 text-white px-3 py-2 sm:px-4 rounded-md text-sm sm:text-base whitespace-nowrap transition hover:-translate-y-1 duration-300"
                     href="https://docs.google.com/document/d/1tEzQbPZ7CwBUly1ZLmgEiwIMHcj7fUCm/edit?usp=sharing&ouid=113908934160457996007&rtpof=true&sd=true">
-                    Resume Download
+                    <span className="sm:hidden">Resume</span><span className="hidden sm:inline">Resume Download</span>
                   </a>
-                </li>
-              </ul>
+                </div>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300 backdrop-blur">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:hidden" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+                </span>
+                Available for new projects
+              </span>
             </nav>
 
             <div className="text-center p-5 font-display">
