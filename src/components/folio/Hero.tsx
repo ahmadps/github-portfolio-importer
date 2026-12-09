@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { profile } from "../../data/portfolio";
+import { GreetingBubble, WavingFigure } from "./Greeting";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -78,16 +79,19 @@ export function Hero() {
           className="relative flex aspect-[4/5] items-end justify-center overflow-hidden bg-signal sm:aspect-[5/4] lg:col-span-6 lg:col-start-7 lg:aspect-[4/5]"
         >
           <p className="absolute left-5 top-5 font-folio-display text-2xl font-medium text-on-signal">
-            Welcome <span lang="ar" dir="rtl" className="ms-2">مرحباً</span>
+            Welcome
           </p>
-          <img
-            src="/work/portrait.webp"
-            alt="Illustration of Ahmad waving hello"
-            width={1000}
-            height={750}
-            fetchPriority="high"
-            className="w-[120%] max-w-none translate-y-[6%]"
-          />
+          <GreetingBubble />
+          <WavingFigure>
+            <img
+              src="/work/portrait.webp"
+              alt="Illustration of Ahmad waving hello"
+              width={1000}
+              height={750}
+              fetchPriority="high"
+              className="w-full"
+            />
+          </WavingFigure>
         </motion.div>
       </div>
     </section>
