@@ -45,7 +45,7 @@ const tech = [
   { name: "CSS", icon: SiCss, color: "#1572B6" },
 ];
 const hello = ["Welcome", "مرحباً"];
-const offer = ["UI/UX desgin", "UI development"];
+const offer = ["UI/UX design", "UI development"];
 
 function Index() {
   const [darkMode, setDarkMode] = useState(true);
@@ -158,7 +158,7 @@ function Index() {
                 <p className="mt-2 text-gray-600 dark:text-gray-400">{s.text}</p>
                 {i === 0 && (
                   <img src={s.img} alt="" loading="lazy" width={160} height={160}
-                    className="absolute bottom-6 right-6 opacity-80 transition group-hover:scale-110" />
+                    className="ml-auto mt-8 opacity-80 transition group-hover:scale-110 md:absolute md:bottom-6 md:right-6 md:mt-0" />
                 )}
               </motion.div>
             ))}
