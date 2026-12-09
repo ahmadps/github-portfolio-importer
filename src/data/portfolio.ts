@@ -1,8 +1,6 @@
 export const profile = {
   name: "Ahmad Lubbad",
   role: "Digital Product Designer & Frontend Engineer",
-  resumeUrl:
-    "https://docs.google.com/document/d/1tEzQbPZ7CwBUly1ZLmgEiwIMHcj7fUCm/edit?usp=sharing&ouid=113908934160457996007&rtpof=true&sd=true",
   linkedin: "https://www.linkedin.com/in/ahmad-lubbad/",
   dribbble: "https://dribbble.com/Ahmadkuoo",
   whatsapp: `https://wa.me/972595033693?text=${encodeURIComponent("Hi, I'm interested in your development services!")}`,

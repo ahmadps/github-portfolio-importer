@@ -48,7 +48,7 @@ export function Hero() {
         </Line>
       </h1>
 
-      <div className="mt-10 grid gap-12 lg:-mt-24 lg:grid-cols-12 lg:gap-10">
+      <div className="mt-10 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-10">
         <div className="flex flex-col justify-end gap-10 lg:col-span-5 lg:pb-4">
           <motion.p {...fade(0.5)} className="max-w-md font-folio-body text-lg leading-relaxed text-pretty">
             I&apos;m {profile.name}. My background spans multimedia, UX/UI design, visual communication and
@@ -76,7 +76,7 @@ export function Hero() {
 
         <motion.div
           {...fade(0.4)}
-          className="relative flex aspect-[4/5] items-end justify-center overflow-hidden bg-signal sm:aspect-[5/4] lg:col-span-6 lg:col-start-7 lg:aspect-[4/5]"
+          className="relative flex aspect-square items-end justify-center overflow-hidden rounded-[2.5rem] rounded-bl-md bg-signal lg:col-span-6 lg:col-start-7"
         >
           <p className="absolute left-5 top-5 font-folio-display text-2xl font-medium text-on-signal">
             Welcome
