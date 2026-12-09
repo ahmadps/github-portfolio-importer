@@ -183,3 +183,33 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee, .animate-wa-pulse { animation: none; }
 }
+
+/* Redesign prototype ("/redesign"): scoped tokens, the existing homepage is untouched. */
+:root {
+  --paper: oklch(0.965 0.004 250);
+  --ink: oklch(0.17 0.012 260);
+  --mute: oklch(0.45 0.012 260);
+  --rule: oklch(0.17 0.012 260 / 0.16);
+  --signal: oklch(0.5 0.24 263);
+  --on-signal: oklch(0.985 0.003 250);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-rule: var(--rule);
+  --color-signal: var(--signal);
+  --color-on-signal: var(--on-signal);
+  --font-folio-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-folio-body: "Geist", ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0% 1px;
+  transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  &:hover, &:focus-visible { background-size: 100% 1px; }
+}
