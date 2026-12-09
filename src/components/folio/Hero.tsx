@@ -48,7 +48,7 @@ export function Hero() {
         </Line>
       </h1>
 
-      <div className="mt-10 grid gap-12 lg:-mt-24 lg:grid-cols-12 lg:gap-10">
+      <div className="mt-10 grid gap-12 lg:mt-16 lg:grid-cols-12 lg:gap-10">
         <div className="flex flex-col justify-end gap-10 lg:col-span-5 lg:pb-4">
           <motion.p {...fade(0.5)} className="max-w-md font-folio-body text-lg leading-relaxed text-pretty">
             I&apos;m {profile.name}. My background spans multimedia, UX/UI design, visual communication and
