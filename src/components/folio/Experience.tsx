@@ -1,5 +1,3 @@
-import { ArrowUpRight } from "lucide-react";
-import { profile } from "../../data/portfolio";
 import { Reveal, SectionLabel } from "./Reveal";
 
 export function Experience() {
@@ -14,18 +12,9 @@ export function Experience() {
         </Reveal>
         <Reveal delay={0.08} className="lg:col-span-7 lg:col-start-6">
           <p className="max-w-xl font-folio-body text-lg leading-relaxed text-pretty">
-            My full career timeline, roles and education live in my résumé. It is the single source of truth
-            for where I have worked and what I have shipped.
+            I bring together multimedia, UX/UI design, visual communication and frontend development
+            to carry digital products from visual direction through to implementation.
           </p>
-          <a
-            href={profile.resumeUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="group mt-8 inline-flex items-center gap-2 border-b border-ink pb-1 text-base font-medium transition-colors hover:border-signal hover:text-signal"
-          >
-            Read the résumé
-            <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-          </a>
         </Reveal>
       </div>
     </section>
