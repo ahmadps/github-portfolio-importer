@@ -13,9 +13,9 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Ahmad Portfolio" },
-      { name: "description", content: "Ahmad's portfolio — UI/UX design and UI development." },
+      { name: "description", content: "Ahmad's portfolio — software design and development." },
       { property: "og:title", content: "Ahmad Portfolio" },
-      { property: "og:description", content: "Ahmad's portfolio — UI/UX design and UI development." },
+      { property: "og:description", content: "Ahmad's portfolio — software design and development." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -45,7 +45,7 @@ const tech = [
   { name: "CSS", icon: SiCss, color: "#1572B6" },
 ];
 const hello = ["Welcome", "مرحباً"];
-const offer = ["UI/UX design", "UI development"];
+const offer = ["Software design", "Software development"];
 
 function Index() {
   const [darkMode, setDarkMode] = useState(true);
@@ -101,7 +101,7 @@ function Index() {
                 <Typewriter words={hello} typeSpeed={70} delaySpeed={1500} />
               </motion.p>
               <motion.p {...fadeUp(0.3)} className="mt-4 text-lg md:text-xl text-gray-600 dark:text-gray-400">
-                UI/UX designer & UI developer
+                Software designer & developer
               </motion.p>
             </div>
 
