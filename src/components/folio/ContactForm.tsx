@@ -1,3 +1,4 @@
+import { useLanguage } from "./LanguageProvider";
 import { useState } from "react";
 import { z } from "zod";
 import { Send } from "lucide-react";
@@ -13,12 +14,13 @@ const field =
   "w-full border-b border-on-signal/40 bg-transparent py-3 text-lg text-on-signal placeholder:text-on-signal/60 focus:border-on-signal focus:outline-hidden";
 
 export function ContactForm() {
+  const { t } = useLanguage();
   const [error, setError] = useState("");
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const r = schema.safeParse(Object.fromEntries(fd));
-    if (!r.success) return setError(r.error.issues[0]?.message ?? "Please check the form");
+    if (!r.success) return setError(t(r.error.issues[0]?.message ?? "Please check the form"));
     setError("");
     const { name, email, message } = r.data;
     const subject = encodeURIComponent(`Project enquiry from ${name}`);
@@ -29,17 +31,17 @@ export function ContactForm() {
     <form onSubmit={onSubmit} noValidate className="mt-16 grid max-w-3xl gap-6">
       <div className="grid gap-6 md:grid-cols-2">
         <label className="block">
-          <span className="sr-only">Your name</span>
-          <input name="name" placeholder="Your name" maxLength={100} className={field} />
+          <span className="sr-only">{t("Your name")}</span>
+          <input name="name" placeholder={t("Your name")} maxLength={100} className={field} />
         </label>
         <label className="block">
-          <span className="sr-only">Your email</span>
-          <input name="email" type="email" placeholder="Your email" maxLength={255} className={field} />
+          <span className="sr-only">{t("Your email")}</span>
+          <input name="email" type="email" dir="ltr" placeholder={t("Your email")} maxLength={255} className={field} />
         </label>
       </div>
       <label className="block">
-        <span className="sr-only">Message</span>
-        <textarea name="message" rows={4} placeholder="Tell me about your project" maxLength={2000} className={`${field} resize-none`} />
+        <span className="sr-only">{t("Message")}</span>
+        <textarea name="message" rows={4} placeholder={t("Tell me about your project")} maxLength={2000} className={`${field} resize-none`} />
       </label>
       {error && <p role="alert" className="text-sm font-medium">{error}</p>}
       <button

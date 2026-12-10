@@ -213,3 +213,7 @@
   transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   &:hover, &:focus-visible { background-size: 100% 1px; }
 }
+
+/* Arabic keeps the same visual identity with room for connected letterforms. */
+.folio-arabic .font-folio-display { line-height: 1.25; letter-spacing: 0; }
+.folio-arabic .font-folio-body { letter-spacing: 0; }

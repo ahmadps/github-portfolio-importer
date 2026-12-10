@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { LanguageProvider, useLanguage } from "../components/folio/LanguageProvider";
 import { SiteHeader } from "../components/folio/SiteHeader";
 import { Hero } from "../components/folio/Hero";
 import { SelectedWork } from "../components/folio/SelectedWork";
@@ -35,13 +36,18 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  return <LanguageProvider><PortfolioContent /></LanguageProvider>;
+}
+
+function PortfolioContent() {
+  const { t } = useLanguage();
   return (
     <div className="min-h-screen bg-paper font-folio-body text-ink antialiased selection:bg-signal selection:text-on-signal">
       <a
         href="#work"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
       >
-        Skip to selected work
+        {t("Skip to selected work")}
       </a>
       <SiteHeader />
       <main>

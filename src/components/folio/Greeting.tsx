@@ -1,3 +1,4 @@
+import { useLanguage } from "./LanguageProvider";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 
@@ -13,6 +14,7 @@ const greetings = [
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export function GreetingBubble() {
+  const { t } = useLanguage();
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
 
@@ -32,7 +34,7 @@ export function GreetingBubble() {
       style={{ transformOrigin: "0% 100%" }}
       className="absolute right-4 top-4 z-10 sm:right-8 sm:top-8"
     >
-      <p className="sr-only">Hello, and welcome to my portfolio.</p>
+      <p className="sr-only">{t("Hello, and welcome to my portfolio.")}</p>
       <div
         aria-hidden="true"
         className="relative flex h-14 min-w-36 items-center justify-center rounded-[1.75rem] rounded-bl-md bg-paper px-6 text-ink shadow-[0_1px_0_0_var(--rule)] sm:h-16 sm:min-w-44"
