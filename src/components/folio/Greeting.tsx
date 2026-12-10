@@ -22,7 +22,7 @@ export function GreetingBubble() {
     return () => window.clearInterval(id);
   }, [reduce]);
 
-  const current = greetings[index];
+  const current = greetings[index] ?? greetings[0];
 
   return (
     <motion.div
@@ -54,20 +54,6 @@ export function GreetingBubble() {
         </AnimatePresence>
         <span className="absolute -bottom-2 left-3 size-4 rotate-45 rounded-[3px] bg-paper" />
       </div>
-    </motion.div>
-  );
-}
-
-export function WavingFigure({ children }: { children: React.ReactNode }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      className="w-[120%] max-w-none translate-y-[6%]"
-      style={{ transformOrigin: "50% 100%" }}
-      animate={reduce ? undefined : { rotate: [0, -2.5, 2, -2.5, 1.5, 0] }}
-      transition={{ duration: 1.8, delay: 1.2, ease: "easeInOut", repeat: Infinity, repeatDelay: 3.2 }}
-    >
-      {children}
     </motion.div>
   );
 }

@@ -1,5 +1,6 @@
 import { profile } from "../../data/portfolio";
 
+
 const links = [
   { href: "#work", label: "Work" },
   { href: "#expertise", label: "Expertise" },
@@ -22,12 +23,10 @@ export function SiteHeader() {
           ))}
         </nav>
         <a
-          href={profile.resumeUrl}
-          target="_blank"
-          rel="noreferrer"
+          href="#contact"
           className="rounded-full bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-signal hover:text-on-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
         >
-          Résumé
+          Let&apos;s talk
         </a>
       </div>
     </header>

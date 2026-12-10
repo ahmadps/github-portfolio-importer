@@ -1,6 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { profile } from "../../data/portfolio";
 import { Reveal } from "./Reveal";
+import { ContactForm } from "./ContactForm";
 
 const links = [
   { label: "WhatsApp", href: profile.whatsapp },
@@ -19,6 +20,10 @@ export function Contact() {
           <h2 className="mt-4 font-folio-display text-[clamp(3rem,9vw,9rem)] font-semibold leading-[0.92] tracking-[-0.04em] text-balance">
             Let&apos;s make something worth shipping.
           </h2>
+        </Reveal>
+
+        <Reveal delay={0.05}>
+          <ContactForm />
         </Reveal>
 
         <Reveal delay={0.1}>

@@ -1,7 +1,8 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { profile } from "../../data/portfolio";
-import { GreetingBubble, WavingFigure } from "./Greeting";
+import { GreetingBubble } from "./Greeting";
+import { OrbitScene } from "./OrbitScene";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -48,7 +49,7 @@ export function Hero() {
         </Line>
       </h1>
 
-      <div className="mt-10 grid gap-12 lg:-mt-24 lg:grid-cols-12 lg:gap-10">
+      <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-10">
         <div className="flex flex-col justify-end gap-10 lg:col-span-5 lg:pb-4">
           <motion.p {...fade(0.5)} className="max-w-md font-folio-body text-lg leading-relaxed text-pretty">
             I&apos;m {profile.name}. My background spans multimedia, UX/UI design, visual communication and
@@ -76,22 +77,13 @@ export function Hero() {
 
         <motion.div
           {...fade(0.4)}
-          className="relative flex aspect-[4/5] items-end justify-center overflow-hidden bg-signal sm:aspect-[5/4] lg:col-span-6 lg:col-start-7 lg:aspect-[4/5]"
+          className="relative aspect-[4/5] overflow-hidden bg-signal sm:aspect-[5/4] lg:col-span-6 lg:col-start-7 lg:aspect-[4/5]"
         >
-          <p className="absolute left-5 top-5 font-folio-display text-2xl font-medium text-on-signal">
+          <p className="absolute bottom-5 left-5 z-10 font-folio-display text-2xl font-medium text-on-signal">
             Welcome
           </p>
           <GreetingBubble />
-          <WavingFigure>
-            <img
-              src="/work/portrait.webp"
-              alt="Illustration of Ahmad waving hello"
-              width={1000}
-              height={750}
-              fetchPriority="high"
-              className="w-full"
-            />
-          </WavingFigure>
+          <OrbitScene />
         </motion.div>
       </div>
     </section>
