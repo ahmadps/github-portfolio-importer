@@ -41,7 +41,8 @@ export function Hero() {
         {t("Available for new projects")}
       </motion.p>
 
-      <h1 className="relative z-10 mt-8 font-folio-display text-[clamp(3rem,8.6vw,9.25rem)] font-semibold leading-[0.92] tracking-[-0.04em] text-balance">
+      <div className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-8">
+      <h1 className="relative z-10 min-w-0 basis-full md:flex-1 md:basis-0 font-folio-display text-[clamp(3rem,8.6vw,9.25rem)] font-semibold leading-[0.92] tracking-[-0.04em] text-balance">
         <span className="sr-only">{t(profile.name)}: </span>
         <Line delay={0.1}>{t("Digital product")}</Line>
         <Line delay={0.2}>{t("designer")}</Line>
@@ -49,9 +50,11 @@ export function Hero() {
           <span className="text-signal">&amp;</span> {t("frontend engineer")}
         </Line>
       </h1>
+      <GreetingBubble />
+      </div>
 
-      <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-10">
-        <div className="flex flex-col justify-end gap-10 lg:col-span-5 lg:pb-4">
+      <div className="mt-10">
+        <div className="flex flex-col justify-end gap-10 lg:pb-4">
           <motion.p {...fade(0.5)} className="max-w-md font-folio-body text-lg leading-relaxed text-pretty">
             {t("I'm Ahmad Lubbad. My background spans multimedia, UX/UI design, visual communication and frontend development, so I design products and build them too.")}
           </motion.p>
@@ -75,15 +78,6 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <motion.div
-          {...fade(0.4)}
-          className="relative flex min-h-56 items-center justify-center rounded-[2rem] border border-rule bg-signal/5 lg:col-span-6 lg:col-start-7"
-        >
-          <p className="absolute bottom-5 start-5 font-folio-body text-xs uppercase tracking-[0.18em] text-mute">
-            {t("Welcome")}
-          </p>
-          <GreetingBubble />
-        </motion.div>
       </div>
     </section>
   );

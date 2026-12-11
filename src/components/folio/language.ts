@@ -1,6 +1,7 @@
 export type Language = "en" | "ar";
 
 export const arabic: Record<string, string> = {
+  "Hello": "مرحباً",
   "Tools I work with": "الأدوات التي أستخدمها",
   "Pause scrolling skills": "إيقاف تمرير المهارات",
   "Resume scrolling skills": "استئناف تمرير المهارات",
