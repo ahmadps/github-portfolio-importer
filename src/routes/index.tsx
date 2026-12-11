@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { LanguageProvider, useLanguage } from "../components/folio/LanguageProvider";
 import { SiteHeader } from "../components/folio/SiteHeader";
 import { Hero } from "../components/folio/Hero";
+import { SkillsMarquee } from "../components/folio/SkillsMarquee";
 import { SelectedWork } from "../components/folio/SelectedWork";
 import { Capabilities } from "../components/folio/Capabilities";
 import { Experience } from "../components/folio/Experience";
@@ -52,6 +53,7 @@ function PortfolioContent() {
       <SiteHeader />
       <main>
         <Hero />
+        <SkillsMarquee />
         <SelectedWork />
         <Capabilities />
         <Experience />

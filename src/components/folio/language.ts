@@ -1,20 +1,11 @@
 export type Language = "en" | "ar";
 
-const middleEastTimeZones = new Set([
-  "Asia/Gaza", "Asia/Hebron", "Asia/Jerusalem", "Asia/Tel_Aviv", "Asia/Amman",
-  "Asia/Beirut", "Asia/Damascus", "Asia/Baghdad", "Asia/Kuwait", "Asia/Riyadh",
-  "Asia/Bahrain", "Asia/Qatar", "Asia/Dubai", "Asia/Muscat", "Asia/Aden",
-  "Asia/Tehran", "Asia/Istanbul", "Europe/Istanbul", "Africa/Cairo",
-]);
-
-/** Device hints, not verified physical location; explicit visitor choice always wins. */
-export function detectLanguage(saved: string | undefined, languages: readonly string[], timeZone: string): Language {
-  if (saved === "en" || saved === "ar") return saved;
-  if (middleEastTimeZones.has(timeZone) || languages[0]?.toLowerCase().split("-")[0] === "ar") return "ar";
-  return "en";
-}
-
 export const arabic: Record<string, string> = {
+  "Tools I work with": "الأدوات التي أستخدمها",
+  "Pause scrolling skills": "إيقاف تمرير المهارات",
+  "Resume scrolling skills": "استئناف تمرير المهارات",
+  "Pause greetings": "إيقاف التحيات",
+  "Resume greetings": "استئناف التحيات",
   "Ahmad Lubbad": "أحمد لباد",
   "Digital Product Designer & Frontend Engineer": "مصمم منتجات رقمية ومهندس واجهات أمامية",
   "Work": "الأعمال", "Expertise": "الخبرات", "About": "نبذة عني", "Contact": "تواصل معي",

@@ -1,6 +1,7 @@
 import { useLanguage } from "./LanguageProvider";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Pause, Play } from "lucide-react";
 
 const greetings = [
   { text: "Hello", lang: "en", dir: "ltr" },
@@ -17,12 +18,13 @@ export function GreetingBubble() {
   const { t } = useLanguage();
   const reduce = useReducedMotion();
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    if (reduce) return;
+    if (reduce || paused) return;
     const id = window.setInterval(() => setIndex((i) => (i + 1) % greetings.length), 2400);
     return () => window.clearInterval(id);
-  }, [reduce]);
+  }, [reduce, paused]);
 
   const current = greetings[index] ?? greetings[0];
 
@@ -32,7 +34,7 @@ export function GreetingBubble() {
       animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={{ duration: 0.7, delay: 1, ease }}
       style={{ transformOrigin: "0% 100%" }}
-      className="absolute right-4 top-4 z-10 sm:right-8 sm:top-8"
+      className="relative z-10 flex flex-col items-center gap-5 py-12"
     >
       <p className="sr-only">{t("Hello, and welcome to my portfolio.")}</p>
       <div
@@ -56,6 +58,9 @@ export function GreetingBubble() {
         </AnimatePresence>
         <span className="absolute -bottom-2 left-3 size-4 rotate-45 rounded-[3px] bg-paper" />
       </div>
+      {!reduce && <button type="button" onClick={() => setPaused(!paused)} aria-label={t(paused ? "Resume greetings" : "Pause greetings")} className="rounded-full border border-rule p-2 text-mute transition-colors hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal">
+        {paused ? <Play className="size-3" aria-hidden="true" /> : <Pause className="size-3" aria-hidden="true" />}
+      </button>}
     </motion.div>
   );
 }

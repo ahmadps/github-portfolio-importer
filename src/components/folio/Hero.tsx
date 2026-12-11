@@ -3,7 +3,6 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { profile } from "../../data/portfolio";
 import { GreetingBubble } from "./Greeting";
-import { OrbitScene } from "./OrbitScene";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -78,13 +77,12 @@ export function Hero() {
 
         <motion.div
           {...fade(0.4)}
-          className="relative aspect-[4/5] overflow-hidden bg-signal sm:aspect-[5/4] lg:col-span-6 lg:col-start-7 lg:aspect-[4/5]"
+          className="relative flex min-h-56 items-center justify-center rounded-[2rem] border border-rule bg-signal/5 lg:col-span-6 lg:col-start-7"
         >
-          <p className="absolute bottom-5 left-5 z-10 font-folio-display text-2xl font-medium text-on-signal">
+          <p className="absolute bottom-5 start-5 font-folio-body text-xs uppercase tracking-[0.18em] text-mute">
             {t("Welcome")}
           </p>
           <GreetingBubble />
-          <OrbitScene />
         </motion.div>
       </div>
     </section>

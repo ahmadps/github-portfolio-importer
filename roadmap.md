@@ -1,3 +1,2 @@
 # Current tasks
-- Translate the portfolio and add automatic language selection and a manual switch.
-- Validate Arabic/English selection, layout, and remembered choices; commit the changes.
+- Verify these portfolio changes on ahmd.vercel.app after Git sync and Vercel finish deploying; the domain still showed the previous version during this check.

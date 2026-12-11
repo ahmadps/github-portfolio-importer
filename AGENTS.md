@@ -32,4 +32,5 @@ use the editor.
 ## Project rules
 - Portfolio imported from github.com/ahmadps/portfolio (Next.js); keep its look (raw Tailwind colors, dark-mode toggle) rather than design tokens, to stay faithful to the original.
 - Portfolio enhancements (bento services, tech marquee, motion scroll animations, WhatsApp button) use raw Tailwind colors like the rest of the page; animations respect reduced motion.
-- Keep portfolio translations in the shared language dictionary and use LanguageProvider across sections; a manual language cookie overrides device locale/time-zone hints, which are not verified geolocation.
+- Keep portfolio translations in the shared dictionary and use LanguageProvider across sections; initialize English on every page load and keep language changes in session state to avoid regional or saved-choice overrides.
+- Keep the homepage skills strip in SkillsMarquee with two identical groups for seamless scrolling, a pause control, and reduced-motion support.
