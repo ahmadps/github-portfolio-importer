@@ -33,6 +33,6 @@ use the editor.
 - Portfolio imported from github.com/ahmadps/portfolio (Next.js); keep its look (raw Tailwind colors, dark-mode toggle) rather than design tokens, to stay faithful to the original.
 - Portfolio enhancements (bento services, tech marquee, motion scroll animations, WhatsApp button) use raw Tailwind colors like the rest of the page; animations respect reduced motion.
 - Keep portfolio translations in the shared dictionary and use LanguageProvider across sections; initialize English on every page load and keep language changes in session state to avoid regional or saved-choice overrides.
-- Keep the homepage skills strip in SkillsMarquee with two identical groups, manual horizontal scrolling, a finite decorative intro, and reduced-motion support; omit playback buttons to keep the strip uncluttered.
+- Keep the homepage skills strip in SkillsMarquee with two identical groups scrolling automatically in one continuous loop that pauses on hover, and reduced-motion support; omit playback buttons to keep the strip uncluttered.
 
 - Keep GreetingBubble beside the hero headline without an enclosing panel or controls; use a translated static greeting so button-free content does not rotate indefinitely.

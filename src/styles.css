@@ -178,12 +178,10 @@
 
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @utility animate-marquee { animation: marquee 30s linear infinite; }
-@keyframes skills-intro { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-100px); } }
-@utility animate-skills-intro { animation: skills-intro 4s ease-in-out 1; }
 @keyframes wa-pulse { 0% { box-shadow: 0 0 0 0 oklch(0.72 0.19 150 / 0.6); } 70% { box-shadow: 0 0 0 18px oklch(0.72 0.19 150 / 0); } 100% { box-shadow: 0 0 0 0 oklch(0.72 0.19 150 / 0); } }
 @utility animate-wa-pulse { animation: wa-pulse 2s infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee, .animate-skills-intro, .animate-wa-pulse { animation: none; }
+  .animate-marquee, .animate-wa-pulse { animation: none; }
 }
 
 /* Redesign prototype ("/redesign"): scoped tokens, the existing homepage is untouched. */
