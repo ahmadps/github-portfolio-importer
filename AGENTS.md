@@ -35,4 +35,4 @@ use the editor.
 - Keep portfolio translations in the shared dictionary and use LanguageProvider across sections; initialize English on every page load and keep language changes in session state to avoid regional or saved-choice overrides.
 - Keep the homepage skills strip in SkillsMarquee with two identical groups scrolling automatically in one continuous loop that pauses on hover, and reduced-motion support; omit playback buttons to keep the strip uncluttered.
 
-- Keep GreetingBubble beside the hero headline without a panel or controls; its multilingual introduction ends within five seconds and settles on the selected language, so button-free motion is brief. Reduced motion shows only the translated greeting.
+- Keep GreetingBubble beside the hero headline without a panel or controls; its multilingual introduction cycles continuously through the greetings, starting in the selected language, so it never settles on one word. Reduced motion shows only the translated greeting.

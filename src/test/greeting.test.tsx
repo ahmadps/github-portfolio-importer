@@ -12,18 +12,18 @@ vi.mock("motion/react", async (importOriginal) => ({
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.clearAllMocks(); });
 
 describe("Welcome bubble", () => {
-  it("swaps multilingual greetings without controls and finishes in English", () => {
+  it("keeps swapping multilingual greetings without controls", () => {
     vi.useFakeTimers();
     vi.mocked(useReducedMotion).mockReturnValue(false);
     render(<LanguageProvider><GreetingBubble /></LanguageProvider>);
     const bubble = screen.getByTestId("welcome-bubble");
     expect(bubble.textContent).toBe("Hello.");
-    for (const text of ["Bonjour.", "Hola.", "Ciao.", "مرحباً.", "Hello."]) {
+    // Two full rounds: the greetings never settle on one word.
+    for (const text of ["Bonjour.", "Hola.", "Ciao.", "مرحباً.", "Hello.",
+      "Bonjour.", "Hola.", "Ciao.", "مرحباً.", "Hello.", "Bonjour."]) {
       act(() => { vi.advanceTimersByTime(800); });
       expect(bubble.textContent).toBe(text);
     }
-    act(() => { vi.advanceTimersByTime(10000); });
-    expect(bubble.textContent).toBe("Hello.");
     expect(screen.queryByRole("button")).toBeNull();
   });
 

@@ -18,19 +18,16 @@ export function GreetingBubble() {
 
   useEffect(() => {
     if (reduce !== false) return;
-    // A short introduction stays button-free and stops within five seconds.
-    let step = 0;
-    const timer = setInterval(() => {
-      step += 1;
-      setIndex(step);
-      if (step === greetings.length) clearInterval(timer);
-    }, 800);
+    // The introduction keeps cycling through the languages, button-free.
+    const timer = setInterval(() => setIndex((current) => current + 1), 800);
     return () => clearInterval(timer);
   }, [reduce]);
 
-  const greeting = reduce || index === 0 || index >= greetings.length
-    ? { text: t("Hello"), lang: language }
-    : greetings[index] ?? { text: t("Hello"), lang: language };
+  // One round starts in the selected language, then the other greetings.
+  const localized = { text: t("Hello"), lang: language };
+  const round = [localized, ...greetings.filter((greeting) => greeting.lang !== language)];
+  const step = index % round.length;
+  const greeting = reduce ? localized : round[step] ?? localized;
 
   return (
     <motion.div
@@ -47,7 +44,7 @@ export function GreetingBubble() {
         className="relative flex h-14 min-w-36 items-center justify-center rounded-[1.75rem] rounded-bl-md bg-ink px-6 text-paper shadow-[0_1px_0_0_var(--rule)] sm:h-16 sm:min-w-44"
       >
         <motion.span
-          key={greeting.text}
+          key={`${step}-${greeting.text}`}
           lang={greeting.lang}
           dir={greeting.lang === "ar" ? "rtl" : "ltr"}
           initial={reduce || index === 0 ? false : { opacity: 0, y: 4 }}
