@@ -43,11 +43,13 @@ export function SelectedWork() {
                     <img
                       src={`${p.src}-1400.webp`}
                       srcSet={`${p.src}-800.webp 800w, ${p.src}-1400.webp 1400w`}
-                      sizes="(min-width: 1024px) 55vw, 100vw"
+                      sizes={p.placement.includes("lg:col-span-7")
+                        ? "(min-width: 1440px) 777px, (min-width: 1024px) calc(58.333vw - 64px), (min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)"
+                        : "(min-width: 1440px) 543px, (min-width: 1024px) calc(41.667vw - 57px), (min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)"}
                       width={p.width}
                       height={p.height}
                       alt={language === "ar" ? `تصميم واجهة ويب، المشروع ${p.id}` : `Web interface design, project ${p.id}`}
-                      loading={i === 0 ? "eager" : "lazy"}
+                      loading="lazy"
                       decoding="async"
                       className="aspect-[4/3] w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
                     />

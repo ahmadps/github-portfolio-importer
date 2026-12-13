@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Keep the homepage headline visible in server-rendered HTML; scope fonts to the routes that use them and lazy-load below-the-fold work images with sizes matching their grid columns, to avoid delaying the first screen.
 - Mount FloatingWhatsApp outside homepage sections and use profile.whatsapp, so it stays fixed while scrolling and shares the existing contact destination.
 - Portfolio imported from github.com/ahmadps/portfolio (Next.js); keep its look (raw Tailwind colors, dark-mode toggle) rather than design tokens, to stay faithful to the original.
 - Portfolio enhancements (bento services, tech marquee, motion scroll animations, WhatsApp button) use raw Tailwind colors like the rest of the page; animations respect reduced motion.

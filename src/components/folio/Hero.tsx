@@ -6,18 +6,12 @@ import { GreetingBubble } from "./Greeting";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-function Line({ children, delay }: { children: React.ReactNode; delay: number }) {
-  const reduce = useReducedMotion();
+function Line({ children }: { children: React.ReactNode }) {
   return (
     <span className="block overflow-hidden pb-[0.08em]">
-      <motion.span
-        className="block"
-        initial={reduce ? false : { y: "105%" }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.9, delay, ease }}
-      >
+      <span className="block">
         {children}
-      </motion.span>
+      </span>
     </span>
   );
 }
@@ -26,7 +20,7 @@ export function Hero() {
   const { t } = useLanguage();
   const reduce = useReducedMotion();
   const fade = (delay: number) => ({
-    initial: reduce ? false : { opacity: 0, y: 16 },
+    initial: reduce ? false : { opacity: 1, y: 8 },
     animate: { opacity: 1, y: 0 },
     transition: { duration: 0.8, delay, ease },
   });
@@ -44,9 +38,9 @@ export function Hero() {
       <div className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-8">
       <h1 className="relative z-10 min-w-0 basis-full md:flex-1 md:basis-0 font-folio-display text-[clamp(3rem,8.6vw,9.25rem)] font-semibold leading-[0.92] tracking-[-0.04em] text-balance">
         <span className="sr-only">{t(profile.name)}: </span>
-        <Line delay={0.1}>{t("Digital product")}</Line>
-        <Line delay={0.2}>{t("designer")}</Line>
-        <Line delay={0.3}>
+        <Line>{t("Digital product")}</Line>
+        <Line>{t("designer")}</Line>
+        <Line>
           <span className="text-signal">&amp;</span> {t("frontend engineer")}
         </Line>
       </h1>
