@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- Mount FloatingWhatsApp outside homepage sections and use profile.whatsapp, so it stays fixed while scrolling and shares the existing contact destination.
 - Portfolio imported from github.com/ahmadps/portfolio (Next.js); keep its look (raw Tailwind colors, dark-mode toggle) rather than design tokens, to stay faithful to the original.
 - Portfolio enhancements (bento services, tech marquee, motion scroll animations, WhatsApp button) use raw Tailwind colors like the rest of the page; animations respect reduced motion.
 - Keep portfolio translations in the shared dictionary and use LanguageProvider across sections; initialize English on every page load and keep language changes in session state to avoid regional or saved-choice overrides.

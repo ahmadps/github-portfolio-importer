@@ -8,6 +8,7 @@ import { Capabilities } from "../components/folio/Capabilities";
 import { Experience } from "../components/folio/Experience";
 import { About } from "../components/folio/About";
 import { Contact } from "../components/folio/Contact";
+import { FloatingWhatsApp } from "../components/folio/FloatingWhatsApp";
 
 const title = "Ahmad Lubbad | Digital Product Designer & Frontend Engineer";
 const description =
@@ -60,6 +61,7 @@ function PortfolioContent() {
         <About />
         <Contact />
       </main>
+      <FloatingWhatsApp />
     </div>
   );
 }
