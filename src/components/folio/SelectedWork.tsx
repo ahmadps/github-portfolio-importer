@@ -2,9 +2,15 @@ import { useLanguage } from "./LanguageProvider";
 import { ArrowUpRight } from "lucide-react";
 import { projects, profile } from "../../data/portfolio";
 import { Reveal, SectionLabel } from "./Reveal";
+import { useCallback, useState } from "react";
+import { useReducedMotion } from "motion/react";
+import { WorkCarousel } from "./WorkCarousel";
 
 export function SelectedWork() {
   const { t, language } = useLanguage();
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState(0);
+  const onActive = useCallback((i: number) => setActive(i), []);
   return (
     <section id="work" className="scroll-mt-16 border-t border-rule bg-paper">
       <div className="mx-auto max-w-[90rem] px-5 py-20 md:px-10 md:py-32">
@@ -28,7 +34,18 @@ export function SelectedWork() {
           </a>
         </Reveal>
 
-        <ul className="mt-14 grid gap-x-10 gap-y-14 lg:grid-cols-12">
+        {!reduce && (
+          <div className="mt-10">
+            <WorkCarousel projects={projects} onActive={onActive} />
+            <p className="mt-2 text-center text-sm text-mute">
+              <span className="font-folio-display font-semibold tabular-nums text-ink">{projects[active]?.id}</span>
+              {" / "}{String(projects.length).padStart(2, "0")}{" · "}
+              {language === "ar" ? "اسحب للتدوير، وانقر للفتح" : "Drag to rotate, click to open"}
+            </p>
+          </div>
+        )}
+
+        <ul className={reduce ? "mt-14 grid gap-x-10 gap-y-14 lg:grid-cols-12" : "sr-only"}>
           {projects.map((p, i) => (
             <li key={p.id} className={p.placement}>
               <Reveal delay={(i % 2) * 0.08}>
