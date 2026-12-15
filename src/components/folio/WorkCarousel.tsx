@@ -29,7 +29,7 @@ export function WorkCarousel({ projects, onActive }: { projects: Project[]; onAc
         const loader = new THREE.TextureLoader();
         const meshes = projects.map((p, i) => {
           const geo = new THREE.PlaneGeometry(w, h, 24, 1);
-          const pos = geo.attributes.position!;
+          const pos = geo.attributes['position']!;
           for (let v = 0; v < pos.count; v++) {
             const x = pos.getX(v);
             const a = x / radius;
